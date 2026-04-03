@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جواز سفر الجنة ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root {
+  --gold: #d4a843;
+  --gold-light: #f2d07a;
+  --gold-dark: #8a6510;
+  --gold-pale: #fdf3d8;
+  --green: #1c4f35;
+  --green-mid: #2e7d52;
+  --green-light: #52a876;
+  --green-pale: #eaf5ee;
+  --cream: #fdfaf2;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Tajawal',sans-serif; min-height:100vh; background:#0a1f14; overflow-x:hidden; }
+
+/* ===== BG ===== */
+.bg-layer { position:fixed; inset:0; z-index:0; background:radial-gradient(ellipse 80% 60% at 50% 0%,#1c4f35 0%,#0a1f14 70%); }
+.bg-layer::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle 1px at 15% 25%,rgba(212,168,67,.7) 0%,transparent 100%),
+    radial-gradient(circle 1px at 35% 15%,rgba(255,255,200,.5) 0%,transparent 100%),
+    radial-gradient(circle 2px at 55% 35%,rgba(212,168,67,.6) 0%,transparent 100%),
+    radial-gradient(circle 1px at 75% 20%,rgba(255,255,200,.4) 0%,transparent 100%),
+    radial-gradient(circle 1px at 88% 55%,rgba(212,168,67,.5) 0%,transparent 100%),
+    radial-gradient(circle 1px at 25% 70%,rgba(255,255,200,.3) 0%,transparent 100%),
+    radial-gradient(circle 2px at 65% 75%,rgba(212,168,67,.4) 0%,transparent 100%),
+    radial-gradient(circle 1px at 45% 85%,rgba(255,255,200,.5) 0%,transparent 100%);
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from{opacity:.6} to{opacity:1} }
+
+/* ===== APP ===== */
+.app { position:relative; z-index:1; }
+.screen { display:none; min-height:100vh; padding:30px 20px; }
+.screen.active { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+/* ===== PROGRESS ===== */
+.progress-bar { position:fixed; top:0; left:0; right:0; height:3px; z-index:100; background:rgba(212,168,67,.15); }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); transition:width .5s ease; }
+
+/* ===== CARDS ===== */
+.glass-card {
+  max-width:480px; width:100%;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(212,168,67,.3); border-radius:28px; padding:44px 38px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(212,168,67,.15);
+  animation:slideUp .6s ease;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+.intro-logo { font-size:4rem; text-align:center; margin-bottom:16px; animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.intro-title { font-family:'Amiri',serif; font-size:2.4rem; color:var(--gold-light); text-align:center; line-height:1.3; text-shadow:0 0 40px rgba(212,168,67,.4); margin-bottom:6px; }
+.intro-sub { color:rgba(255,255,255,.45); font-size:.9rem; text-align:center; margin-bottom:34px; }
+
+.field-label { color:var(--gold); font-size:.82rem; font-weight:600; margin-bottom:8px; letter-spacing:.5px; }
+.field-input {
+  width:100%; background:rgba(255,255,255,.06); border:1.5px solid rgba(212,168,67,.25);
+  border-radius:14px; padding:14px 18px; color:white;
+  font-family:'Tajawal',sans-serif; font-size:1.05rem; outline:none; transition:all .3s; margin-bottom:20px;
+}
+.field-input::placeholder { color:rgba(255,255,255,.25); }
+.field-input:focus { border-color:var(--gold); background:rgba(212,168,67,.07); box-shadow:0 0 0 4px rgba(212,168,67,.1); }
+.field-input option { background:#1c4f35; }
+
+.btn-primary {
+  width:100%; padding:16px;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));
+  border:none; border-radius:16px; color:var(--green);
+  font-family:'Amiri',serif; font-size:1.35rem; font-weight:700;
+  cursor:pointer; letter-spacing:1px;
+  box-shadow:0 8px 30px rgba(212,168,67,.3); transition:all .3s;
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(212,168,67,.45); }
+
+/* ===== DEED SELECTION ===== */
+.choose-title { font-family:'Amiri',serif; font-size:1.9rem; color:var(--gold-light); text-align:center; margin-bottom:6px; text-shadow:0 0 30px rgba(212,168,67,.4); }
+.choose-sub { color:rgba(255,255,255,.55); text-align:center; font-size:.9rem; margin-bottom:28px; }
+.choose-sub span { color:var(--gold); font-weight:700; }
+
+.deeds-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:700px; width:100%; }
+.deed-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1.5px solid rgba(212,168,67,.2); border-radius:20px; padding:22px 14px;
+  text-align:center; cursor:pointer;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1); backdrop-filter:blur(8px);
+}
+.deed-card:hover { border-color:var(--gold); transform:translateY(-6px) scale(1.03); background:rgba(212,168,67,.1); box-shadow:0 16px 40px rgba(0,0,0,.4); }
+.deed-card.selected { border-color:var(--gold); background:rgba(212,168,67,.15); box-shadow:0 0 0 3px rgba(212,168,67,.25),0 16px 40px rgba(0,0,0,.4); transform:scale(1.05); }
+.deed-emoji { font-size:2.8rem; margin-bottom:10px; display:block; }
+.deed-name { color:var(--gold-light); font-size:.88rem; font-weight:700; margin-bottom:5px; }
+.deed-desc { color:rgba(255,255,255,.4); font-size:.73rem; line-height:1.4; }
+
+/* ===== PASSPORT SCREEN ===== */
+#screen-passport { padding:20px 20px 50px; min-height:auto; }
+.passport-actions { display:flex; gap:12px; margin-bottom:18px; justify-content:center; flex-wrap:wrap; }
+.act-btn { padding:12px 26px; border:none; border-radius:12px; font-family:'Tajawal',sans-serif; font-size:.95rem; font-weight:600; cursor:pointer; transition:all .3s; }
+.act-download { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); color:var(--green); box-shadow:0 6px 20px rgba(212,168,67,.3); }
+.act-back { background:rgba(255,255,255,.08); color:white; border:1px solid rgba(255,255,255,.2); }
+.act-download:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(212,168,67,.45); }
+.act-back:hover { background:rgba(255,255,255,.13); }
+
+/* ===== PASSPORT BOOK ===== */
+/* Each page = A4 ratio: 210x297mm ≈ 1:1.414 */
+#passport-book {
+  width:100%;
+  max-width:680px;
+  background:var(--cream);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 5px var(--gold-dark),0 0 0 9px rgba(212,168,67,.15);
+}
+
+/* A4 page */
+.pp {
+  width:100%;
+  /* A4 ratio */
+  aspect-ratio:210/297;
+  position:relative;
+  overflow:hidden;
+  page-break-after:always;
+  display:flex;
+  flex-direction:column;
+}
+
+.p-sep { height:4px; background:linear-gradient(90deg,var(--green),var(--gold),var(--green)); flex-shrink:0; }
+
+/* ——— PAGE HEADER ——— */
+.ph { display:flex; align-items:center; gap:12px; padding:3% 5% 2.5%; border-bottom:1px solid rgba(0,0,0,.08); flex-shrink:0; }
+.ph-icon { font-size:1.5rem; }
+.ph-title { font-family:'Amiri',serif; font-size:1.25rem; color:var(--green); }
+.ph-en { font-size:.62rem; color:rgba(0,0,0,.3); letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
+
+/* ——— COVER ——— */
+.pp-cover {
+  background:linear-gradient(160deg,#0f2e1e 0%,#071510 65%,#152b1d 100%);
+  align-items:center; justify-content:center;
+}
+.pp-cover::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(60deg,transparent,transparent 18px,rgba(212,168,67,.025) 18px,rgba(212,168,67,.025) 19px);
+}
+.pp-cover::after {
+  content:''; position:absolute;
+  width:70%; padding-bottom:70%; border-radius:50%;
+  border:1px solid rgba(212,168,67,.07);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  box-shadow:0 0 0 10% rgba(212,168,67,.025);
+}
+
+.corner-o { position:absolute; width:50px; height:50px; }
+.co-tr { top:16px; left:16px; border-top:2px solid rgba(212,168,67,.35); border-left:2px solid rgba(212,168,67,.35); border-radius:8px 0 0 0; }
+.co-tl { top:16px; right:16px; border-top:2px solid rgba(212,168,67,.35); border-right:2px solid rgba(212,168,67,.35); border-radius:0 8px 0 0; }
+.co-br { bottom:16px; left:16px; border-bottom:2px solid rgba(212,168,67,.35); border-left:2px solid rgba(212,168,67,.35); border-radius:0 0 0 8px; }
+.co-bl { bottom:16px; right:16px; border-bottom:2px solid rgba(212,168,67,.35); border-right:2px solid rgba(212,168,67,.35); border-radius:0 0 8px 0; }
+
+.cover-inner { position:relative; z-index:1; text-align:center; padding:0 30px; }
+.cover-seal { font-size:5rem; margin-bottom:14px; display:block; filter:drop-shadow(0 0 25px rgba(212,168,67,.5)); animation:float 3.5s ease-in-out infinite; }
+.cover-kingdom { color:rgba(212,168,67,.5); font-size:.75rem; letter-spacing:4px; margin-bottom:8px; }
+.cover-h1 { font-family:'Amiri',serif; font-size:2.8rem; color:var(--gold-light); line-height:1.25; text-shadow:0 0 50px rgba(212,168,67,.5); margin-bottom:6px; }
+.cover-div { width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:14px auto; }
+.cover-holder { color:rgba(212,168,67,.6); font-size:.82rem; }
+.cover-holder span { color:var(--gold-light); font-weight:700; font-family:'Amiri',serif; font-size:1.05rem; }
+.cover-badge { margin-top:14px; background:rgba(212,168,67,.12); border:1px solid rgba(212,168,67,.25); border-radius:50px; padding:7px 20px; color:rgba(212,168,67,.8); font-size:.75rem; letter-spacing:1px; display:inline-block; }
+.cover-num { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); color:rgba(212,168,67,.25); font-size:.65rem; letter-spacing:3px; z-index:1; }
+
+/* ——— INFO PAGE ——— */
+.pp-info { background:var(--cream); }
+.info-body { padding:3% 5% 0; flex:1; overflow:hidden; }
+.avatar-row { display:flex; align-items:center; gap:16px; padding-bottom:2.5%; border-bottom:1px dashed rgba(0,0,0,.1); margin-bottom:2.5%; }
+.avatar-circle { width:75px; height:75px; border-radius:50%; background:linear-gradient(135deg,var(--green-pale),#d8f0e2); border:2.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:2.3rem; flex-shrink:0; box-shadow:0 4px 16px rgba(212,168,67,.2); }
+.holder-name { font-family:'Amiri',serif; font-size:1.5rem; color:var(--green); font-weight:700; }
+.holder-grade { font-size:.75rem; color:rgba(0,0,0,.4); margin-top:3px; }
+
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.info-cell { padding:2% 0; border-bottom:1px dashed rgba(0,0,0,.08); }
+.cell-label { font-size:.62rem; color:var(--gold-dark); letter-spacing:1.5px; font-weight:700; margin-bottom:3px; }
+.cell-value { font-family:'Amiri',serif; font-size:1rem; color:var(--green); font-weight:700; }
+
+.chosen-deed-box { margin-top:3%; background:linear-gradient(135deg,var(--green),#0f2a1c); border-radius:14px; padding:3.5% 4.5%; display:flex; align-items:center; gap:14px; }
+.cdb-emoji { font-size:2.2rem; }
+.cdb-label { font-size:.62rem; color:rgba(255,255,255,.45); letter-spacing:1px; margin-bottom:3px; }
+.cdb-deed { font-family:'Amiri',serif; font-size:1.1rem; color:var(--gold-light); }
+.cdb-sub { font-size:.72rem; color:rgba(255,255,255,.45); margin-top:3px; }
+
+/* ——— JOURNEY PAGE ——— */
+.pp-journey { background:var(--cream); }
+.journey-body { padding:2.5% 5% 0; flex:1; overflow:hidden; }
+.journey-verse { background:var(--gold-pale); border-right:4px solid var(--gold); border-radius:0 12px 12px 0; padding:2.5% 3%; margin-bottom:2.5%; }
+.jv-text { font-family:'Amiri',serif; font-size:1rem; color:var(--green); line-height:1.65; }
+.jv-source { font-size:.65rem; color:rgba(0,0,0,.4); margin-top:4px; }
+
+.jstep { display:flex; align-items:flex-start; gap:12px; padding:2% 0; border-bottom:1px dashed rgba(0,0,0,.07); position:relative; }
+.jstep:last-child { border-bottom:none; }
+.step-line { position:absolute; right:17px; top:38px; bottom:-2%; width:2px; background:linear-gradient(180deg,var(--gold-light),transparent); }
+.jstep:last-child .step-line { display:none; }
+.step-num { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--green),var(--green-mid)); display:flex; align-items:center; justify-content:center; color:white; font-size:.8rem; font-weight:700; flex-shrink:0; }
+.step-title { font-size:.88rem; color:var(--green); font-weight:700; margin-bottom:2px; }
+.step-body { font-size:.75rem; color:var(--ink-soft); line-height:1.5; }
+
+.journey-hadith { margin-top:2.5%; background:linear-gradient(135deg,var(--green),#0d2217); border-radius:13px; padding:3% 4%; }
+.jh-label { font-size:.62rem; color:rgba(255,255,255,.4); letter-spacing:1px; margin-bottom:5px; }
+.jh-text { font-family:'Amiri',serif; font-size:.92rem; color:rgba(255,255,255,.85); line-height:1.65; }
+.jh-src { font-size:.62rem; color:rgba(255,255,255,.35); margin-top:5px; }
+
+/* ——— PROMISES PAGE ——— */
+.pp-promises { background:linear-gradient(165deg,#0e2b1c,#07140d); }
+.pp-promises .ph-title { color:var(--gold-light); }
+.pp-promises .ph-en { color:rgba(212,168,67,.35); }
+.pp-promises .ph { border-bottom-color:rgba(212,168,67,.1); }
+.pp-promises::before { content:'🌙'; position:absolute; font-size:16rem; opacity:.025; top:-40px; left:-40px; pointer-events:none; }
+
+.promises-body { padding:2.5% 5% 0; flex:1; position:relative; z-index:1; }
+.promise-row { display:flex; align-items:flex-start; gap:12px; padding:2.2% 3.5%; margin-bottom:2%; background:rgba(255,255,255,.04); border-radius:12px; border:1px solid rgba(212,168,67,.12); }
+.pr-num { width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:var(--green); flex-shrink:0; }
+.pr-text { color:rgba(255,255,255,.8); font-size:.85rem; line-height:1.5; padding-top:3px; }
+
+.sig-section { display:flex; justify-content:space-between; align-items:flex-end; padding:4% 5% 0; position:relative; z-index:1; }
+.sig-box { text-align:center; }
+.sig-line { width:110px; height:1px; background:rgba(212,168,67,.3); margin:0 auto 7px; }
+.sig-lbl { font-size:.65rem; color:rgba(212,168,67,.4); letter-spacing:1px; }
+
+/* ——— DAY PAGE ——— */
+.pp-day { background:var(--cream); }
+.day-header-bar {
+  background:linear-gradient(135deg,var(--green),var(--green-mid));
+  padding:3% 5%;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.day-num-badge {
+  background:rgba(212,168,67,.2); border:1px solid rgba(212,168,67,.4);
+  border-radius:50px; padding:5px 18px;
+  color:var(--gold-light); font-size:.78rem; letter-spacing:1px;
+}
+.day-title { font-family:'Amiri',serif; font-size:1.3rem; color:white; }
+.day-emoji-badge { font-size:1.8rem; }
+
+.day-body { padding:3% 5%; flex:1; display:flex; flex-direction:column; gap:0; overflow:hidden; }
+
+.day-deed-card {
+  background:var(--gold-pale);
+  border:1.5px solid rgba(212,168,67,.3);
+  border-radius:14px; padding:3% 4%;
+  margin-bottom:3%;
+  display:flex; align-items:center; gap:14px;
+}
+.ddc-icon { font-size:2rem; }
+.ddc-title { font-family:'Amiri',serif; font-size:1.05rem; color:var(--green); font-weight:700; }
+.ddc-desc { font-size:.75rem; color:var(--ink-soft); margin-top:3px; }
+
+.day-tasks { display:flex; flex-direction:column; gap:2%; flex:1; }
+.task-row {
+  display:flex; align-items:center; gap:14px;
+  background:white; border-radius:12px;
+  padding:2.5% 4%;
+  border:1px solid rgba(0,0,0,.07);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.task-check {
+  width:26px; height:26px; border-radius:8px;
+  border:2px solid rgba(212,168,67,.4);
+  flex-shrink:0; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s; font-size:14px;
+}
+.task-check.done { background:var(--gold); border-color:var(--gold); color:var(--green); }
+.task-text { font-size:.82rem; color:var(--ink); line-height:1.45; flex:1; }
+
+.day-ayah { background:linear-gradient(135deg,var(--green),#0d2217); border-radius:12px; padding:3% 4%; margin-top:auto; }
+.day-ayah-text { font-family:'Amiri',serif; font-size:.9rem; color:rgba(255,255,255,.85); line-height:1.65; text-align:center; }
+.day-ayah-src { font-size:.62rem; color:rgba(255,255,255,.35); text-align:center; margin-top:4px; }
+
+.day-mood { display:flex; justify-content:center; gap:12px; margin-top:2.5%; padding:2% 0; }
+.mood-circle { width:36px; height:36px; border-radius:50%; border:2px dashed rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center; font-size:1rem; color:rgba(0,0,0,.3); cursor:pointer; transition:all .2s; }
+.mood-circle:hover { border-color:var(--gold); transform:scale(1.15); }
+
+/* ——— STAMP PAGE ——— */
+.pp-stamp { background:var(--cream); align-items:center; justify-content:center; }
+.stamp-inner { text-align:center; padding:5%; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; }
+.stamp-ring { width:180px; height:180px; border-radius:50%; border:4px solid var(--green); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; box-shadow:0 0 0 8px rgba(46,125,82,.08),inset 0 0 25px rgba(212,168,67,.06); margin-bottom:18px; }
+.stamp-ring::before { content:''; position:absolute; inset:8px; border-radius:50%; border:2px dashed rgba(46,125,82,.25); }
+.stamp-icon-big { font-size:3rem; margin-bottom:4px; }
+.stamp-word { font-family:'Amiri',serif; font-size:.95rem; color:var(--green); font-weight:700; }
+.stamp-sub { font-size:.6rem; color:var(--green-light); letter-spacing:1.5px; }
+.stamp-approved { font-family:'Amiri',serif; font-size:1.8rem; color:var(--green); font-weight:700; margin-bottom:4px; }
+.stamp-date { font-size:.72rem; color:rgba(0,0,0,.35); margin-bottom:18px; }
+.final-dua { background:linear-gradient(135deg,var(--green),#0d2217); border-radius:16px; padding:4% 6%; max-width:380px; margin:0 auto 14px; }
+.fd-text { font-family:'Amiri',serif; font-size:1.05rem; color:white; line-height:1.8; margin-bottom:6px; }
+.fd-src { font-size:.65rem; color:rgba(255,255,255,.35); }
+.final-note { font-size:.72rem; color:rgba(0,0,0,.3); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px) {
+  .deeds-grid { grid-template-columns:1fr 1fr; }
+  .glass-card { padding:32px 24px; }
+}
+
+/* ===== PDF PRINT STYLES ===== */
+@media print {
+  .passport-actions, .progress-bar { display:none !important; }
+  #screen-passport { padding:0 !important; min-height:auto !important; background:none !important; }
+  .bg-layer { display:none !important; }
+  body { background:white !important; }
+  #passport-book {
+    box-shadow:none !important;
+    border-radius:0 !important;
+    max-width:100% !important;
+  }
+  .pp { page-break-after:always; aspect-ratio:210/297; }
+}
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:33%"></div></div>
+
+<div class="app">
+
+<!-- ======= STEP 1: NAME ======= -->
+<div class="screen active" id="screen-name">
+  <div class="glass-card">
+    <div class="intro-logo">🕋</div>
+    <div class="intro-title">جواز سفر الجنة</div>
+    <div class="intro-sub">رحلة إيمانية مصممة خصيصاً لك — ٧ أيام مباركة</div>
+    <div class="field-label">✨ ما اسمك يا بطل؟</div>
+    <input class="field-input" id="inp-name" type="text" placeholder="اكتب اسمك الكامل هنا" maxlength="40">
+    <div class="field-label">🎓 ما صفك الدراسي؟</div>
+    <select class="field-input" id="inp-grade">
+      <option value="">اختر صفك</option>
+      <option>الصف الأول الابتدائي</option>
+      <option>الصف الثاني الابتدائي</option>
+      <option>الصف الثالث الابتدائي</option>
+      <option>الصف الرابع الابتدائي</option>
+      <option>الصف الخامس الابتدائي</option>
+      <option>الصف السادس الابتدائي</option>
+    </select>
+    <button class="btn-primary" onclick="goToDeeds()">التالي ← اختر عملك الصالح</button>
+  </div>
+</div>
+
+<!-- ======= STEP 2: CHOOSE DEED ======= -->
+<div class="screen" id="screen-deeds">
+  <div class="choose-title">اختر عملك الصالح</div>
+  <div class="choose-sub">مرحباً <span id="greet-name"></span>، أي عمل ستلتزم به ٧ أيام لله؟</div>
+  <div class="deeds-grid">
+    <div class="deed-card" onclick="selectDeed('salah')" id="dc-salah">
+      <span class="deed-emoji">🕌</span>
+      <div class="deed-name">المحافظة على الصلاة</div>
+      <div class="deed-desc">أصلي الصلوات الخمس في أوقاتها كل يوم</div>
+    </div>
+    <div class="deed-card" onclick="selectDeed('quran')" id="dc-quran">
+      <span class="deed-emoji">📖</span>
+      <div class="deed-name">تلاوة القرآن</div>
+      <div class="deed-desc">أقرأ من كلام الله كل يوم ولو صفحة</div>
+    </div>
+    <div class="deed-card" onclick="selectDeed('parents')" id="dc-parents">
+      <span class="deed-emoji">💛</span>
+      <div class="deed-name">بر الوالدين</div>
+      <div class="deed-desc">أطيع أمي وأبي وأساعدهم كل يوم</div>
+    </div>
+    <div class="deed-card" onclick="selectDeed('dhikr')" id="dc-dhikr">
+      <span class="deed-emoji">📿</span>
+      <div class="deed-name">الذكر والدعاء</div>
+      <div class="deed-desc">أذكر الله في الصباح والمساء وقبل النوم</div>
+    </div>
+    <div class="deed-card" onclick="selectDeed('sadaqah')" id="dc-sadaqah">
+      <span class="deed-emoji">🤲</span>
+      <div class="deed-name">الصدقة والإحسان</div>
+      <div class="deed-desc">أتصدق وأساعد المحتاجين بما أستطيع</div>
+    </div>
+    <div class="deed-card" onclick="selectDeed('sidq')" id="dc-sidq">
+      <span class="deed-emoji">✨</span>
+      <div class="deed-name">الصدق والأمانة</div>
+      <div class="deed-desc">أكون صادقاً في كلامي مع الجميع دائماً</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PASSPORT ======= -->
+<div class="screen" id="screen-passport">
+  <div class="passport-actions">
+    <button class="act-btn act-download" onclick="downloadPDF()">⬇️ تحميل PDF</button>
+    <button class="act-btn act-back" onclick="restart()">↩️ من البداية</button>
+  </div>
+  <div id="passport-book"></div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+/* ===== DATA ===== */
+const DEEDS = {
+  salah: {
+    name:'المحافظة على الصلاة', emoji:'🕌',
+    verse:{ text:'"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا"', src:'سورة النساء — آية ١٠٣' },
+    steps:[
+      { t:'تعلّم الطهارة والوضوء', b:'الصلاة لا تصح إلا بهما، تعلّمهما بإتقان' },
+      { t:'صلِّ مع الجماعة', b:'صلاة الجماعة أفضل من صلاة الفذ بسبع وعشرين درجة' },
+      { t:'أحضر قلبك في الصلاة', b:'فكّر في معاني ما تقوله، أنت تتحدث مع الله' },
+      { t:'لا تتركها أبداً', b:'الصلاة عمود الدين، حافظ عليها في كل حال' },
+    ],
+    hadith:{ text:'"أول ما يُحاسب عليه العبد يوم القيامة الصلاة، فإن صلحت صلح سائر عمله"', src:'رواه الترمذي' },
+    promises:[
+      'سأصلي الصلوات الخمس في أوقاتها بإذن الله',
+      'سأتعلم أحكام الصلاة حتى أتقنها',
+      'سأحرص على الصلاة مع الجماعة',
+      'سأذكّر إخوتي بالصلاة برفق ومحبة',
+      'إذا نسيت صلاةً سأقضيها فوراً',
+    ],
+    dayTasks:[
+      [ 'صليت الفجر في وقتها', 'صليت الظهر في وقتها', 'صليت العصر في وقتها', 'صليت المغرب والعشاء' ],
+      [ 'تعلمت حكماً من أحكام الوضوء', 'صليت الفجر مع أهلي', 'قرأت آية عن الصلاة', 'صليت كل الصلوات في وقتها' ],
+      [ 'صليت الفجر قبل طلوع الشمس', 'ذكرت أحداً بالصلاة', 'صليت ركعتين تطوعاً', 'دعوت الله بعد الصلاة' ],
+      [ 'أتقنت الوضوء بشكل صحيح', 'صليت الصلوات الخمس', 'تعلمت معنى آية من سورة الفاتحة', 'حمدت الله على نعمة الصلاة' ],
+      [ 'صليت الفجر مبكراً', 'قلت أذكار الصلاة كاملة', 'صليت سنة الظهر', 'صليت كل الصلوات في وقتها' ],
+      [ 'علّمت أخاً أو صديقاً حكماً في الصلاة', 'صليت الصلوات الخمس', 'قرأت عن فضل الصلاة', 'دعوت الله خاشعاً في سجودي' ],
+      [ 'أتممت أسبوعاً كاملاً من الصلاة 🌟', 'صليت كل صلوات اليوم', 'شكرت الله على التوفيق', 'عزمت على الاستمرار بإذن الله' ],
+    ],
+    dayAyat:[
+      { text:'"حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ"', src:'البقرة ٢٣٨' },
+      { text:'"وَأَقِمِ الصَّلَاةَ لِذِكْرِي"', src:'طه ١٤' },
+      { text:'"إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ"', src:'العنكبوت ٤٥' },
+      { text:'"الَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَائِمُونَ"', src:'المعارج ٢٣' },
+      { text:'"وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ"', src:'البقرة ٤٥' },
+      { text:'"قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ"', src:'المؤمنون ١-٢' },
+      { text:'"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا"', src:'النساء ١٠٣' },
+    ]
+  },
+  quran: {
+    name:'تلاوة القرآن الكريم', emoji:'📖',
+    verse:{ text:'"إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ"', src:'سورة الإسراء — آية ٩' },
+    steps:[
+      { t:'خصّص وقتاً ثابتاً للتلاوة', b:'اجعل لك وقتاً كل يوم، كبعد الفجر أو المغرب' },
+      { t:'تعلّم أحكام التجويد', b:'اقرأ القرآن كما أُنزل بإتقان وتجويد' },
+      { t:'تدبّر ما تقرأ', b:'اقرأ ببطء وفكّر في معاني الآيات كلمة كلمة' },
+      { t:'احفظ ما تستطيع', b:'ابدأ بقصار السور، فكل حرف بعشر حسنات' },
+    ],
+    hadith:{ text:'"خيركم من تعلّم القرآن وعلّمه"', src:'رواه البخاري' },
+    promises:[
+      'سأتلو القرآن الكريم كل يوم ولو صفحة واحدة',
+      'سأحفظ سورة جديدة كل أسبوع',
+      'سأتعلم أحكام التجويد الأساسية',
+      'سأتدبّر معاني ما أقرأ وأفكر فيها',
+      'سأعلّم من حولي ما حفظته من كلام الله',
+    ],
+    dayTasks:[
+      [ 'قرأت صفحة من القرآن الكريم', 'تعلمت معنى آية جديدة', 'استمعت لتلاوة جميلة', 'قرأت بتدبر وخشوع' ],
+      [ 'قرأت صفحتين من القرآن', 'حفظت آية جديدة', 'راجعت ما حفظته سابقاً', 'شاركت آية مع أحد أحبائي' ],
+      [ 'قرأت ربعاً كاملاً', 'تعلمت حكماً من التجويد', 'كتبت آية أحبها', 'دعوت الله بما قرأت' ],
+      [ 'قرأت بعد صلاة الفجر', 'حفظت سورة قصيرة', 'فسّرت آية لأخ أو صديق', 'قرأت بترتيل وتأن' ],
+      [ 'أكملت حزباً كاملاً', 'راجعت سوراً حفظتها', 'تعلمت معاني كلمات جديدة', 'استمعت للقرآن قبل النوم' ],
+      [ 'قرأت القرآن بصوت عالٍ', 'حفظت آيات جديدة', 'كتبت تفسير آية أعجبتني', 'علّمت أخاً آية من القرآن' ],
+      [ 'أتممت أسبوعاً مع القرآن 🌟', 'قرأت وراجعت ما حفظته', 'شكرت الله على كلامه', 'عزمت على الاستمرار' ],
+    ],
+    dayAyat:[
+      { text:'"وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا"', src:'المزمل ٤' },
+      { text:'"إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ"', src:'الإسراء ٩' },
+      { text:'"كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ"', src:'ص ٢٩' },
+      { text:'"الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَتْلُونَهُ حَقَّ تِلَاوَتِهِ"', src:'البقرة ١٢١' },
+      { text:'"وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا"', src:'الأعراف ٢٠٤' },
+      { text:'"أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ"', src:'النساء ٨٢' },
+      { text:'"إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ"', src:'الأنفال ٢' },
+    ]
+  },
+  parents: {
+    name:'بر الوالدين', emoji:'💛',
+    verse:{ text:'"وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا"', src:'سورة الإسراء — آية ٢٣' },
+    steps:[
+      { t:'أطع أمك وأباك', b:'أطعهم في كل ما يأمران به ما لم يكن معصية' },
+      { t:'ساعدهم في البيت', b:'بادر بالمساعدة قبل أن يطلبا منك' },
+      { t:'تكلّم معهم بأدب', b:'لا ترفع صوتك عليهم، وقل لهم كلاماً كريماً' },
+      { t:'ادعُ لهم دائماً', b:'"ربِّ ارحمهما كما ربّياني صغيراً"' },
+    ],
+    hadith:{ text:'"رضا الله في رضا الوالدين، وسخط الله في سخط الوالدين"', src:'رواه الترمذي' },
+    promises:[
+      'سأطيع أمي وأبي في كل أمر',
+      'سأساعدهم في البيت يومياً بدون أن يطلبوا',
+      'لن أرفع صوتي عليهم أبداً',
+      'سأدعو لهم في كل صلاة من صلواتي',
+      'سأُسعدهم بأخلاقي وتفوقي ودراستي',
+    ],
+    dayTasks:[
+      [ 'ساعدت أمي في المنزل', 'قلت لأبي كلمة لطيفة', 'دعوت لوالديّ بعد الصلاة', 'ابتسمت في وجههما' ],
+      [ 'قمت بمهمة طلبها أحد والديّ', 'قبّلت يد أمي', 'أخبرت أبي بشيء سعيد', 'رتّبت غرفتي دون أن يطلبوا' ],
+      [ 'أعنت أمي في الطبخ أو المنزل', 'جلست مع أبي وتحدثنا', 'دعوت لهما بالصحة والعافية', 'أطعت أمراً من أوامرهما فوراً' ],
+      [ 'أهديت والديّ كلمة شكر', 'ساعدت في ترتيب البيت', 'لم أرفع صوتي طوال اليوم', 'قرأت آية عن بر الوالدين' ],
+      [ 'فعلت شيئاً يسعد أمي', 'استأذنت قبل الخروج', 'أخبرتهم أنني أحبهم', 'صليت لهما ركعتين' ],
+      [ 'تصرفت بأخلاق حسنة أمامهما', 'ساعدت في مهمة صعبة', 'ابتعدت عن ما يغضبهما', 'دعوت لهما دعاءً خاصاً' ],
+      [ 'أتممت أسبوعاً في بر والديّ 🌟', 'قلت لهما شكراً من قلبي', 'شاركتهما أجمل لحظات أسبوعي', 'وعدت بالاستمرار بإذن الله' ],
+    ],
+    dayAyat:[
+      { text:'"وَبِالْوَالِدَيْنِ إِحْسَانًا"', src:'الإسراء ٢٣' },
+      { text:'"وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ"', src:'الإسراء ٢٤' },
+      { text:'"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"', src:'الإسراء ٢٤' },
+      { text:'"وَقُل لَّهُمَا قَوْلًا كَرِيمًا"', src:'الإسراء ٢٣' },
+      { text:'"أَنِ اشْكُرْ لِي وَلِوَالِدَيْكَ إِلَيَّ الْمَصِيرُ"', src:'لقمان ١٤' },
+      { text:'"وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَيْهِ حُسْنًا"', src:'العنكبوت ٨' },
+      { text:'"وَبِالْوَالِدَيْنِ إِحْسَانًا إِمَّا يَبْلُغَنَّ عِندَكَ الْكِبَرَ أَحَدُهُمَا"', src:'الإسراء ٢٣' },
+    ]
+  },
+  dhikr: {
+    name:'الذكر والدعاء', emoji:'📿',
+    verse:{ text:'"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"', src:'سورة الرعد — آية ٢٨' },
+    steps:[
+      { t:'أذكار الصباح والمساء', b:'احرص على أذكار الصباح بعد الفجر والمساء بعد العصر' },
+      { t:'أذكار النوم', b:'آية الكرسي، المعوذتين، والتسبيح ثلاثاً وثلاثين' },
+      { t:'الذكر في كل وقت', b:'ذكر الله لا يحتاج وقتاً محدداً، قله في كل حال' },
+      { t:'ادعُ الله بصدق', b:'اجعل لك وقتاً تتحدث فيه مع الله بكل ما في قلبك' },
+    ],
+    hadith:{ text:'"مثل الذي يذكر ربه والذي لا يذكر ربه، مثل الحي والميت"', src:'رواه البخاري' },
+    promises:[
+      'سألتزم بأذكار الصباح والمساء يومياً',
+      'سأقرأ أذكار النوم كل ليلة قبل النوم',
+      'سأذكر الله في كل أحوالي وأوقاتي',
+      'سأدعو الله بصدق وخشوع من قلبي',
+      'سأتعلم أذكاراً جديدة كل أسبوع',
+    ],
+    dayTasks:[
+      [ 'قلت أذكار الصباح كاملة', 'قلت بسم الله قبل كل عمل', 'سبّحت الله ٣٣ مرة', 'قلت أذكار المساء' ],
+      [ 'قرأت آية الكرسي قبل النوم', 'قلت الحمد لله ١٠٠ مرة', 'ذكرت الله في طريقي للمدرسة', 'دعوت الله بدعاء من قلبي' ],
+      [ 'قلت سبحان الله وبحمده ١٠٠ مرة', 'استغفرت الله ٧٠ مرة', 'قلت لا إله إلا الله بتدبر', 'قرأت المعوذتين قبل النوم' ],
+      [ 'واظبت على أذكار الصباح', 'قلت اللهم صلِّ على النبي ﷺ', 'ذكرت الله في كل تنقلاتي', 'دعوت لوالديّ وأصدقائي' ],
+      [ 'حفظت ذكراً جديداً اليوم', 'قلت أذكار الطعام والنوم', 'أكثرت من الاستغفار', 'شكرت الله على ١٠ نعم' ],
+      [ 'علّمت ذكراً لأحد أصدقائي', 'واظبت على أذكار الصباح والمساء', 'دعوت الله بدعاء دانيال', 'قلت لا حول ولا قوة إلا بالله' ],
+      [ 'أتممت أسبوعاً مع ذكر الله 🌟', 'قلت أذكاري كاملة اليوم', 'شكرت الله على توفيقي', 'عزمت على الاستمرار بإذن الله' ],
+    ],
+    dayAyat:[
+      { text:'"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"', src:'الرعد ٢٨' },
+      { text:'"يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا"', src:'الأحزاب ٤١' },
+      { text:'"وَاذْكُر رَّبَّكَ كَثِيرًا وَسَبِّحْ بِالْعَشِيِّ وَالْإِبْكَارِ"', src:'آل عمران ٤١' },
+      { text:'"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ"', src:'البقرة ١٥٢' },
+      { text:'"وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا"', src:'الأحزاب ٤٢' },
+      { text:'"وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً"', src:'الأحزاب ٣٥' },
+      { text:'"إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ... وَالذَّاكِرِينَ اللَّهَ كَثِيرًا"', src:'الأحزاب ٣٥' },
+    ]
+  },
+  sadaqah: {
+    name:'الصدقة والإحسان', emoji:'🤲',
+    verse:{ text:'"مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ"', src:'سورة البقرة — آية ٢٦١' },
+    steps:[
+      { t:'تصدّق بما تستطيع', b:'حتى لو بريال أو تمرة أو ابتسامة، كلها صدقات' },
+      { t:'ساعد جيرانك', b:'انظر حولك من يحتاج مساعدة وبادر دون أن ينتظر' },
+      { t:'أطعم المحتاج', b:'المشاركة في الطعام من أفضل الصدقات وأحبها لله' },
+      { t:'الكلمة الطيبة صدقة', b:'ابتسم، قل كلمة مشجعة، ساعد زميلك في دراسته' },
+    ],
+    hadith:{ text:'"الصدقة تطفئ الخطيئة كما يطفئ الماء النار"', src:'رواه الترمذي' },
+    promises:[
+      'سأتصدق بشيء كل أسبوع ولو كان قليلاً',
+      'سأساعد من يحتاج المساعدة من حولي',
+      'سأتصدق بالكلمة الطيبة والابتسامة',
+      'سأشجع أسرتي على الصدقة معي',
+      'سأبحث عن فرص الخير أينما كنت',
+    ],
+    dayTasks:[
+      [ 'ابتسمت في وجه شخص اليوم', 'قلت كلمة طيبة لزميلي', 'ساعدت أحداً بدون مقابل', 'دعوت للمحتاجين بالفرج' ],
+      [ 'تصدقت بشيء من مصروفي', 'أعطيت طعاماً لمحتاج', 'ساعدت زميلي في درسه', 'أزلت أذىً عن الطريق' ],
+      [ 'شاركت طعامي مع صديقي', 'قلت كلمة تشجيع لحزين', 'ساعدت أمي في مهمة', 'أهديت شيئاً أحبه لأحد' ],
+      [ 'تصدقت في صندوق الصدقات', 'ساعدت زميلاً اليوم', 'قلت جزاك الله خيراً لمعلمي', 'أوصيت أهلي بالصدقة' ],
+      [ 'تصدقت بجزء من مصروفي', 'فرّحت أحداً بهدية صغيرة', 'ساعدت بإصلاح شيء', 'قرأت عن فضل الصدقة' ],
+      [ 'تصدقت سراً لله وحده', 'ساعدت شخصاً كبيراً في السن', 'علّمت أخاً شيئاً مفيداً', 'دعوت الله للمسلمين' ],
+      [ 'أتممت أسبوعاً من الإحسان 🌟', 'تصدقت وشكرت الله', 'أخبرت أهلي بما فعلته', 'عزمت على الاستمرار' ],
+    ],
+    dayAyat:[
+      { text:'"وَأَنفِقُوا فِي سَبِيلِ اللَّهِ وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ"', src:'البقرة ١٩٥' },
+      { text:'"مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ"', src:'البقرة ٢٦١' },
+      { text:'"لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ"', src:'آل عمران ٩٢' },
+      { text:'"وَيُطْعِمُونَ الطَّعَامَ عَلَىٰ حُبِّهِ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا"', src:'الإنسان ٨' },
+      { text:'"إِن تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ"', src:'البقرة ٢٧١' },
+      { text:'"وَمَا تُنفِقُوا مِنْ خَيْرٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ"', src:'البقرة ٢٧٣' },
+      { text:'"وَمَا أَنفَقْتُم مِّن شَيْءٍ فَهُوَ يُخْلِفُهُ وَهُوَ خَيْرُ الرَّازِقِينَ"', src:'سبأ ٣٩' },
+    ]
+  },
+  sidq: {
+    name:'الصدق والأمانة', emoji:'✨',
+    verse:{ text:'"يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ"', src:'سورة التوبة — آية ١١٩' },
+    steps:[
+      { t:'كن صادقاً في كلامك', b:'لا تكذب حتى مازحاً، فالصدق يوصل لكل خير' },
+      { t:'أدِّ الأمانة', b:'كل شيء أُعطيتَه أمانة: أسرار الناس وممتلكاتهم' },
+      { t:'لا تغش أبداً', b:'حتى في الاختبارات، الغش يُذهب بركة العلم' },
+      { t:'كن أميناً في الصغير', b:'من أتقن الصغير ائتُمن على الكبير بإذن الله' },
+    ],
+    hadith:{ text:'"عليكم بالصدق فإن الصدق يهدي إلى البر وإن البر يهدي إلى الجنة"', src:'رواه البخاري ومسلم' },
+    promises:[
+      'لن أكذب أبداً ولو كان الأمر صعباً',
+      'سأؤدي كل أمانة أُعطيتُها بأمانة',
+      'لن أغش في أي اختبار أو عمل',
+      'سأعترف بأخطائي بدل إخفائها',
+      'سأكون قدوة في الصدق لأصدقائي',
+    ],
+    dayTasks:[
+      [ 'تكلمت بصدق طوال اليوم', 'أديت أمانة كانت عندي', 'اعترفت بخطأ ارتكبته', 'أبلغت عن شيء بصدق' ],
+      [ 'لم أكذب ولو بكذبة صغيرة', 'حافظت على سر صديقي', 'أرجعت شيئاً أخذته خطأ', 'قلت الحق حتى لو صعب' ],
+      [ 'كنت أميناً في كل تصرفاتي', 'رفضت الغش حين عُرض عليّ', 'صدقت في كلامي مع معلمي', 'حفظت أمانة أهلي' ],
+      [ 'لم أدّع شيئاً لم أفعله', 'أديت واجبي بنفسي بدون غش', 'صدقت مع نفسي قبل كل شيء', 'قرأت عن فضل الصدق' ],
+      [ 'أعدت شيئاً مستعاراً', 'لم أبالغ في كلامي', 'شجّعت صديقي على الصدق', 'اعترفت بشيء خطأ لوالديّ' ],
+      [ 'كنت صادقاً في كل مواقفي', 'أديت كل أمانة عندي', 'رفضت كل دعوة للكذب', 'علّمت أخاً عن الصدق' ],
+      [ 'أتممت أسبوعاً من الصدق 🌟', 'لم أكذب ولا مرة', 'شكرت الله على التوفيق', 'عزمت على الاستمرار' ],
+    ],
+    dayAyat:[
+      { text:'"كُونُوا مَعَ الصَّادِقِينَ"', src:'التوبة ١١٩' },
+      { text:'"إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ"', src:'البخاري' },
+      { text:'"إِنَّ اللَّهَ لَا يَهْدِي مَنْ هُوَ مُسْرِفٌ كَذَّابٌ"', src:'غافر ٢٨' },
+      { text:'"هَٰذَا يَوْمُ يَنفَعُ الصَّادِقِينَ صِدْقُهُمْ"', src:'المائدة ١١٩' },
+      { text:'"إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ... وَالصَّادِقِينَ وَالصَّادِقَاتِ"', src:'الأحزاب ٣٥' },
+      { text:'"مِنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ"', src:'الأحزاب ٢٣' },
+      { text:'"يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ"', src:'التوبة ١١٩' },
+    ]
+  }
+};
+
+const DAY_NAMES = ['اليوم الأول','اليوم الثاني','اليوم الثالث','اليوم الرابع','اليوم الخامس','اليوم السادس','اليوم السابع'];
+const DAY_ICONS = ['🌱','🌿','⭐','🌟','💫','✨','🏆'];
+
+/* ===== STATE ===== */
+let userName='', userGrade='', selectedDeed='';
+
+/* ===== STEP 1 ===== */
+function goToDeeds(){
+  userName = document.getElementById('inp-name').value.trim();
+  userGrade = document.getElementById('inp-grade').value;
+  if(!userName){ alert('من فضلك اكتب اسمك 😊'); return; }
+  document.getElementById('greet-name').textContent = userName.split(' ')[0];
+  show('screen-deeds'); setP(66);
+}
+
+/* ===== STEP 2 ===== */
+function selectDeed(key){
+  selectedDeed = key;
+  document.querySelectorAll('.deed-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('dc-'+key).classList.add('selected');
+  setTimeout(()=>{ buildAndShow(); }, 350);
+}
+
+/* ===== BUILD PASSPORT ===== */
+function buildAndShow(){
+  const d = DEEDS[selectedDeed];
+
+  // Hijri date
+  const hijriDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{
+    year:'numeric', month:'long', day:'numeric'
+  }).format(new Date()) + ' هـ';
+
+  const passNo = 'JH-' + String(Math.floor(Math.random()*9000)+1000);
+
+  let html = '';
+
+  /* ---- COVER ---- */
+  html += `
+  <div class="pp pp-cover">
+    <div class="corner-o co-tr"></div><div class="corner-o co-tl"></div>
+    <div class="corner-o co-br"></div><div class="corner-o co-bl"></div>
+    <div class="cover-inner">
+      <span class="cover-seal">${d.emoji}</span>
+      <div class="cover-kingdom">✦ المملكة الإيمانية ✦</div>
+      <div class="cover-h1">جواز سفر<br>إلى الجنة</div>
+      <div class="cover-div"></div>
+      <div class="cover-holder">الحامل: <span>${userName}</span></div>
+      <div class="cover-badge">✦ ${d.name} — ٧ أيام مباركة ✦</div>
+    </div>
+    <div class="cover-num">${passNo} | ${hijriDate}</div>
+  </div>
+  <div class="p-sep"></div>`;
+
+  /* ---- INFO PAGE ---- */
+  html += `
+  <div class="pp pp-info">
+    <div class="ph"><span class="ph-icon">🪪</span><div><div class="ph-title">بيانات المسافر الصغير</div><div class="ph-en">Traveler Information</div></div></div>
+    <div class="info-body">
+      <div class="avatar-row">
+        <div class="avatar-circle">${d.emoji}</div>
+        <div><div class="holder-name">${userName}</div><div class="holder-grade">${userGrade||'الطالب المجتهد'}</div></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-cell"><div class="cell-label">الوجهة النهائية</div><div class="cell-value">الفردوس الأعلى 🌿</div></div>
+        <div class="info-cell"><div class="cell-label">الجنسية</div><div class="cell-value">مسلم موحّد بالله</div></div>
+        <div class="info-cell"><div class="cell-label">تاريخ الإصدار</div><div class="cell-value">${hijriDate}</div></div>
+        <div class="info-cell"><div class="cell-label">مدة الرحلة</div><div class="cell-value">٧ أيام مباركة 🌟</div></div>
+      </div>
+      <div class="chosen-deed-box">
+        <div class="cdb-emoji">${d.emoji}</div>
+        <div><div class="cdb-label">العمل الصالح المختار</div><div class="cdb-deed">${d.name}</div><div class="cdb-sub">رحلة خاصة مصممة لك أنت</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="p-sep"></div>`;
+
+  /* ---- JOURNEY PAGE ---- */
+  const stepsHtml = d.steps.map((s,i)=>`
+    <div class="jstep">
+      <div class="step-line"></div>
+      <div class="step-num">${i+1}</div>
+      <div><div class="step-title">${s.t}</div><div class="step-body">${s.b}</div></div>
+    </div>`).join('');
+
+  html += `
+  <div class="pp pp-journey">
+    <div class="ph"><span class="ph-icon">🗺️</span><div><div class="ph-title">رحلتك الإيمانية</div><div class="ph-en">Your Faith Journey</div></div></div>
+    <div class="journey-body">
+      <div class="journey-verse"><div class="jv-text">${d.verse.text}</div><div class="jv-source">${d.verse.src}</div></div>
+      <div>${stepsHtml}</div>
+      <div class="journey-hadith"><div class="jh-label">💬 قال النبي ﷺ</div><div class="jh-text">${d.hadith.text}</div><div class="jh-src">${d.hadith.src}</div></div>
+    </div>
+  </div>
+  <div class="p-sep"></div>`;
+
+  /* ---- PROMISES PAGE ---- */
+  const promHtml = d.promises.map((p,i)=>`
+    <div class="promise-row"><div class="pr-num">${i+1}</div><div class="pr-text">${p}</div></div>`).join('');
+
+  html += `
+  <div class="pp pp-promises">
+    <div class="ph"><span class="ph-icon">🤝</span><div><div class="ph-title">وعودي لله</div><div class="ph-en">My Promises to Allah</div></div></div>
+    <div class="promises-body">${promHtml}</div>
+    <div class="sig-section">
+      <div class="sig-box"><div class="sig-line"></div><div class="sig-lbl">توقيع الطفل</div></div>
+      <div style="font-size:2rem;opacity:.12;">🌙</div>
+      <div class="sig-box"><div class="sig-line"></div><div class="sig-lbl">توقيع ولي الأمر</div></div>
+    </div>
+  </div>
+  <div class="p-sep"></div>`;
+
+  /* ---- 7 DAY PAGES ---- */
+  for(let day=0; day<7; day++){
+    const tasks = d.dayTasks[day];
+    const ayah  = d.dayAyat[day];
+    const tasksHtml = tasks.map((t,ti)=>`
+      <div class="task-row" onclick="toggleTask(this)">
+        <div class="task-check" id="chk-d${day}-t${ti}"></div>
+        <div class="task-text">${t}</div>
+      </div>`).join('');
+
+    html += `
+    <div class="pp pp-day">
+      <div class="day-header-bar">
+        <div><div class="day-num-badge">اليوم ${day+1} من ٧</div><div class="day-title" style="margin-top:6px;">${DAY_NAMES[day]}</div></div>
+        <div class="day-emoji-badge">${DAY_ICONS[day]}</div>
+      </div>
+      <div class="day-body">
+        <div class="day-deed-card">
+          <div class="ddc-icon">${d.emoji}</div>
+          <div><div class="ddc-title">${d.name}</div><div class="ddc-desc">مهامك لهذا اليوم — ضع ✓ على كل مهمة أكملتها</div></div>
+        </div>
+        <div class="day-tasks">${tasksHtml}</div>
+        <div class="day-ayah"><div class="day-ayah-text">${ayah.text}</div><div class="day-ayah-src">${ayah.src}</div></div>
+        <div class="day-mood">
+          <div class="mood-circle" title="ممتاز" onclick="selectMood(this,'😊')">😊</div>
+          <div class="mood-circle" title="جيد" onclick="selectMood(this,'🙂')">🙂</div>
+          <div class="mood-circle" title="احتاج تحسين" onclick="selectMood(this,'😐')">😐</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-sep"></div>`;
+  }
+
+  /* ---- STAMP PAGE ---- */
+  html += `
+  <div class="pp pp-stamp">
+    <div class="stamp-inner">
+      <div class="stamp-ring">
+        <div class="stamp-icon-big">${d.emoji}</div>
+        <div class="stamp-word">مسافر نحو الجنة</div>
+        <div class="stamp-sub">HEAVEN BOUND</div>
+      </div>
+      <div class="stamp-approved">✅ مقبول بإذن الله</div>
+      <div class="stamp-date">${hijriDate} — ${passNo}</div>
+      <div class="final-dua">
+        <div class="fd-text">"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"</div>
+        <div class="fd-src">سورة البقرة — آية ٢٠١</div>
+      </div>
+      <div class="final-note">هذا الجواز شاهد على رحلتك الإيمانية المباركة لسبعة أيام ✨</div>
+    </div>
+  </div>`;
+
+  document.getElementById('passport-book').innerHTML = html;
+  show('screen-passport');
+  setP(100);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== TASK TOGGLE ===== */
+function toggleTask(row){
+  const chk = row.querySelector('.task-check');
+  const isNowDone = !chk.classList.contains('done');
+  chk.classList.toggle('done');
+  chk.textContent = isNowDone ? '✓' : '';
+  row.style.background = isNowDone ? '#f0fdf4' : 'white';
+}
+
+function selectMood(el, emoji){
+  el.closest('.day-mood').querySelectorAll('.mood-circle').forEach(m=>m.style.borderColor='');
+  el.style.borderColor = 'var(--gold)';
+}
+
+/* ===== PDF ===== */
+function downloadPDF(){
+  const el = document.getElementById('passport-book');
+  const opt = {
+    margin: 0,
+    filename: 'جواز_سفر_' + userName + '.pdf',
+    image: { type:'jpeg', quality:.98 },
+    html2canvas: { scale:2, useCORS:true, logging:false },
+    jsPDF: { unit:'mm', format:'a4', orientation:'portrait' },
+    pagebreak: { mode:['css','legacy'], before:'.pp' }
+  };
+  html2pdf().set(opt).from(el).save();
+}
+
+/* ===== HELPERS ===== */
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function setP(pct){ document.getElementById('progress').style.width = pct+'%'; }
+function restart(){ selectedDeed=''; document.querySelectorAll('.deed-card').forEach(c=>c.classList.remove('selected')); show('screen-name'); setP(33); window.scrollTo({top:0,behavior:'smooth'}); }
+</script>
+</body>
+</html>
